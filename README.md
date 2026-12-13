@@ -12,10 +12,9 @@ Validates employee CSV exports from an HRIS, measures how healthy the resulting 
 helps an HR admin fix broken manager references. The suggested fixes have a **measured precision**,
 not just a plausible one.
 
-This started as the take-home for Diversio's SDE intern role: parse an HRIS export, validate identities,
-resolve managers, and report roots, direct-report counts and reporting cycles. I then extended it into a
-small product. It now measures what the validator misses, suggests fixes calibrated on held-out data,
-and puts everything into a review queue ranked by impact.
+It parses an HRIS export, validates identities, resolves managers, and reports roots, direct-report
+counts and reporting cycles. It also measures what the validator misses, suggests fixes calibrated on
+held-out data, and puts everything into a review queue ranked by impact.
 
 ## Results
 
@@ -143,7 +142,7 @@ tests/            96 tests: unit, property-style checks on random orgs, web roun
 - **The 0.80 threshold is a product decision backed by the threshold curve.** See the
   [PRD](docs/PRD.md#why-080).
 
-**Framework.** The exercise preferred Django, but I used FastAPI because it's what I've built with
+**Framework.** Django was the preferred option, but I used FastAPI because it's what I've built with
 before. All the logic is framework-free; FastAPI only touches `web.py`.
 
 ## Complexity
@@ -201,9 +200,9 @@ hris-import generate data/synthetic_org_500.csv --seed 42
 
 ## AI tools used
 
-- **Original take-home:** I used an AI assistant to scaffold the FastAPI/Jinja2 boilerplate and to talk
+- **Core validator and first web version:** I used an AI assistant to scaffold the FastAPI/Jinja2 boilerplate and to talk
   through the cycle-detection approach. I wrote the validation and cycle-detection logic myself, traced
   the sample CSV by hand, and then wrote tests.
-- **Extension (packaging through the review queue):** built with Claude Code as a pair programmer.
+- **Packaging, metrics, benchmarks, suggestions and review queue:** built with Claude Code as a pair programmer.
   Scope, product direction and which findings to keep were mine. Every number in the docs was re-run
   and checked before it went in.
